@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPLSS 物理漫畫劇場｜雪雪 × 肥巴</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    background: #f4f6fa;
+    color: #1e293b;
+  }
+  .topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .brand {
+    max-width: 720px;
+    margin: 0 auto 8px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .brand-sub { font-size: 11px; color: #64748b; }
+  .tabs {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .tab-btn {
+    flex: 1 0 auto;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+  }
+  .container {
+    max-width: 720px;
+    margin: 12px auto 24px auto;
+    padding: 0 10px;
+  }
+  .ep-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .ep-header-text h2 { margin: 2px 0 0 0; font-size: 15px; line-height: 1.3; }
+  .ep-tag { font-size: 11px; font-weight: 700; opacity: 0.9; }
+  .page-pill {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .reader-stage {
+    position: relative;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+    user-select: none;
+    touch-action: pan-y;
+    min-height: 260px;
+  }
+  .reader-stage img { display: block; width: 100%; height: auto; }
+  .tap-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 32%;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .tap-left { left: 0; }
+  .tap-right { right: 0; }
+  .nav-bar {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nav-btn {
+    border: none;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 96px;
+  }
+  .nav-btn:hover:not(:disabled) { background: #1d4ed8; }
+  .nav-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+  .dots { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+  }
+  .dot.active { width: 20px; border-radius: 999px; background: #1d4ed8; }
+  .swipe-hint { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 6px; }
+  .status-msg {
+    padding: 40px 20px;
+    text-align: center;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .takeaway-box {
+    display: none;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .takeaway-box.visible { display: block; }
+  .takeaway-box summary { font-weight: 800; font-size: 14px; color: #1e40af; cursor: pointer; }
+  .takeaway-box ul { margin: 10px 0 4px 0; padding-left: 18px; line-height: 1.65; font-size: 13.5px; color: #334155; }
+  .next-ep-wrap { display: none; margin-top: 12px; text-align: center; }
+  .next-ep-wrap.visible { display: block; }
+  .next-ep-btn {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">📖 LPLSS 物理漫畫劇場｜雪雪 × 肥巴</div>
+      <div class="brand-sub">單頁翻閱模式（支援左右滑動）</div>
+    </div>
+    <nav class="tabs" id="tabsBar"></nav>
+  </header>
+
+  <main class="container">
+    <div class="ep-header">
+      <div class="ep-header-text">
+        <div class="ep-tag" id="epTag">載入中...</div>
+        <h2 id="epSubtitle"></h2>
+      </div>
+      <div class="page-pill" id="pagePill">- / -</div>
+    </div>
+
+    <div class="reader-stage" id="readerStage">
+      <div class="tap-zone tap-left" onclick="prevPage()" title="上一頁"></div>
+      <div class="tap-zone tap-right" onclick="nextPage()" title="下一頁"></div>
+      <div class="status-msg" id="statusMsg">正在載入漫畫資料...</div>
+      <img id="comicImg" src="" alt="物理漫畫" style="display:none;">
+    </div>
+
+    <div class="nav-bar">
+      <button class="nav-btn" id="prevBtn" onclick="prevPage()">‹ 上一頁</button>
+      <div class="dots" id="dotsWrap"></div>
+      <button class="nav-btn" id="nextBtn" onclick="nextPage()">下一頁 ›</button>
+    </div>
+    <div class="swipe-hint">💡 提示：可左右滑動漫畫、點擊畫面左右兩側，或按鍵盤 ← → 翻頁</div>
+
+    <details class="takeaway-box" id="takeawayBox" open>
+      <summary>📌 本話奪星口訣（自我檢測）</summary>
+      <ul id="takeawayList"></ul>
+    </details>
+
+    <div class="next-ep-wrap" id="nextEpWrap">
+      <button class="next-ep-btn" id="nextEpBtn" onclick="goNextEpisode()"></button>
+    </div>
+  </main>
+
+  <script>
+    // ▼ 如使用 GitHub Pages，請將下方網址改為你的 GitHub Pages 網址（必須以 / 結尾）
+    const BASE_URL = "./";
+
+    let EPISODES = [];
+    let curEp = 0;
+    let curPage = 0;
+    let touchStartX = 0;
+
+    async function init() {
+      try {
+        const res = await fetch(BASE_URL + "comics.json?v=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        EPISODES = await res.json();
+        buildTabs();
+        render();
+      } catch (err) {
+        document.getElementById("statusMsg").innerHTML =
+          "⚠️ 無法載入漫畫資料，請確認 <code>BASE_URL</code> 是否已設定為你的 GitHub Pages 網址。<br><small>(" + err.message + ")</small>";
+      }
+    }
+
+    function buildTabs() {
+      const tabsBar = document.getElementById("tabsBar");
+      tabsBar.innerHTML = EPISODES.map((ep, idx) =>
+        `<button class="tab-btn ${idx === curEp ? 'active' : ''}" onclick="selectEpisode(${idx})">${ep.shortTitle}</button>`
+      ).join("");
+    }
+
+    function render() {
+      if (!EPISODES.length) return;
+      const ep = EPISODES[curEp];
+      const total = ep.pages.length;
+
+      document.getElementById("epTag").textContent = ep.shortTitle;
+      document.getElementById("epSubtitle").textContent = ep.subtitle;
+      document.getElementById("pagePill").textContent = (curPage + 1) + " / " + total;
+
+      const img = document.getElementById("comicImg");
+      const statusMsg = document.getElementById("statusMsg");
+      statusMsg.style.display = "none";
+      img.style.display = "block";
+      img.src = BASE_URL + ep.pages[curPage];
+
+      // 預載下一頁提升翻頁流暢度
+      if (curPage + 1 < total) {
+        const preload = new Image();
+        preload.src = BASE_URL + ep.pages[curPage + 1];
+      }
+
+      document.getElementById("prevBtn").disabled = (curPage === 0);
+      document.getElementById("nextBtn").disabled = (curPage === total - 1);
+
+      const dotsWrap = document.getElementById("dotsWrap");
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (i === curPage ? " active" : "");
+        dot.setAttribute("aria-label", "第 " + (i + 1) + " 頁");
+        dot.onclick = () => { curPage = i; render(); };
+        dotsWrap.appendChild(dot);
+      }
+
+      const isLast = (curPage === total - 1);
+      const takeawayBox = document.getElementById("takeawayBox");
+      const nextEpWrap = document.getElementById("nextEpWrap");
+
+      if (isLast) {
+        document.getElementById("takeawayList").innerHTML = ep.takeaways.map(t => "<li>" + t + "</li>").join("");
+        takeawayBox.classList.add("visible");
+        nextEpWrap.classList.add("visible");
+        const nextBtn = document.getElementById("nextEpBtn");
+        if (curEp < EPISODES.length - 1) {
+          nextBtn.textContent = "繼續閱讀下一話：" + EPISODES[curEp + 1].shortTitle + " →";
+        } else {
+          nextBtn.textContent = "↺ 返回第 1 話";
+        }
+      } else {
+        takeawayBox.classList.remove("visible");
+        nextEpWrap.classList.remove("visible");
+      }
+    }
+
+    function selectEpisode(idx) {
+      curEp = idx;
+      curPage = 0;
+      document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      render();
+    }
+
+    function prevPage() {
+      if (curPage > 0) { curPage--; render(); }
+    }
+
+    function nextPage() {
+      if (EPISODES.length && curPage < EPISODES[curEp].pages.length - 1) { curPage++; render(); }
+    }
+
+    function goNextEpisode() {
+      selectEpisode((curEp + 1) % EPISODES.length);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const stage = document.getElementById("readerStage");
+    stage.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stage.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (dx < -45) nextPage();
+      else if (dx > 45) prevPage();
+    }, { passive: true });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") nextPage();
+      else if (e.key === "ArrowLeft") prevPage();
+    });
+
+    init();
+  </script>
+</body>
+</html>
