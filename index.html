@@ -16,47 +16,74 @@
   .topbar {
     background: #ffffff;
     border-bottom: 1px solid #e2e8f0;
-    padding: 10px 12px;
+    padding: 10px 12px 12px 12px;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   }
-  .brand {
+  .top-inner {
     max-width: 720px;
-    margin: 0 auto 8px auto;
+    margin: 0 auto;
+  }
+  .brand {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 4px;
+    margin-bottom: 8px;
   }
-  .brand-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .brand-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
   .brand-sub { font-size: 11px; color: #64748b; }
-  .tabs {
-    max-width: 720px;
-    margin: 0 auto;
+  .unit-tabs {
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding-bottom: 2px;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
   }
-  .tab-btn {
-    flex: 1 0 auto;
+  .unit-btn {
+    flex: 0 0 auto;
     border: 1.5px solid #cbd5e1;
-    background: #ffffff;
+    background: #f8fafc;
     color: #334155;
-    padding: 7px 12px;
+    padding: 6px 12px;
     border-radius: 999px;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.16s ease;
+    transition: all 0.15s ease;
     white-space: nowrap;
   }
-  .tab-btn.active {
-    background: #1d4ed8;
-    border-color: #1d4ed8;
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+  .unit-btn .cnt {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 11px;
+    opacity: 0.75;
   }
+  .unit-btn.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+  .ep-selector-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ep-select {
+    flex: 1;
+    width: 100%;
+    appearance: none;
+    background: #eff6ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231d4ed8' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 4 3.5-4z'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border: 1.5px solid #93c5fd;
+    color: #1e3a8a;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 34px 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ep-select:focus { outline: none; border-color: #2563eb; }
   .container {
     max-width: 720px;
     margin: 12px auto 24px auto;
@@ -73,10 +100,10 @@
     border-radius: 12px;
     margin-bottom: 10px;
   }
-  .ep-header-text h2 { margin: 2px 0 0 0; font-size: 15px; line-height: 1.3; }
-  .ep-tag { font-size: 11px; font-weight: 700; opacity: 0.9; }
+  .ep-header-text h2 { margin: 0; font-size: 14.5px; line-height: 1.35; }
+  .ep-sub { font-size: 11.5px; opacity: 0.88; margin-top: 2px; }
   .page-pill {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.22);
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 12px;
@@ -137,13 +164,17 @@
   }
   .dot.active { width: 20px; border-radius: 999px; background: #1d4ed8; }
   .swipe-hint { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 6px; }
-  .status-msg {
-    padding: 40px 20px;
+  .empty-card {
+    background: #ffffff;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 44px 20px;
     text-align: center;
     color: #475569;
-    font-size: 14px;
-    line-height: 1.6;
   }
+  .empty-card h3 { margin: 0 0 6px 0; color: #0f172a; font-size: 16px; }
+  .empty-card p { margin: 0; font-size: 13.5px; }
+  .status-msg { padding: 40px 20px; text-align: center; color: #475569; font-size: 14px; }
   .takeaway-box {
     display: none;
     margin-top: 14px;
@@ -171,52 +202,66 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-title">📖 LPLSS 物理漫畫劇場｜雪雪 × 肥巴</div>
-      <div class="brand-sub">單頁翻閱模式（支援左右滑動）</div>
+    <div class="top-inner">
+      <div class="brand">
+        <div class="brand-title">📖 LPLSS 物理漫畫劇場｜雪雪 × 肥巴</div>
+        <div class="brand-sub">單頁翻閱・左右滑動</div>
+      </div>
+      <nav class="unit-tabs" id="unitTabs"></nav>
+      <div class="ep-selector-row" id="epSelectorRow">
+        <select class="ep-select" id="epSelect" onchange="onSelectEpisode(this.value)" aria-label="選擇漫畫話數"></select>
+      </div>
     </div>
-    <nav class="tabs" id="tabsBar"></nav>
   </header>
 
   <main class="container">
-    <div class="ep-header">
-      <div class="ep-header-text">
-        <div class="ep-tag" id="epTag">載入中...</div>
-        <h2 id="epSubtitle"></h2>
+    <div id="readerArea">
+      <div class="ep-header">
+        <div class="ep-header-text">
+          <h2 id="epTitle">載入中...</h2>
+          <div class="ep-sub" id="epSubtitle"></div>
+        </div>
+        <div class="page-pill" id="pagePill">- / -</div>
       </div>
-      <div class="page-pill" id="pagePill">- / -</div>
+
+      <div class="reader-stage" id="readerStage">
+        <div class="tap-zone tap-left" onclick="prevPage()" title="上一頁"></div>
+        <div class="tap-zone tap-right" onclick="nextPage()" title="下一頁"></div>
+        <div class="status-msg" id="statusMsg">正在載入漫畫資料...</div>
+        <img id="comicImg" src="" alt="物理漫畫" style="display:none;">
+      </div>
+
+      <div class="nav-bar">
+        <button class="nav-btn" id="prevBtn" onclick="prevPage()">‹ 上一頁</button>
+        <div class="dots" id="dotsWrap"></div>
+        <button class="nav-btn" id="nextBtn" onclick="nextPage()">下一頁 ›</button>
+      </div>
+      <div class="swipe-hint">💡 提示：左右滑動漫畫、點擊畫面兩側，或按鍵盤 ← → 翻頁</div>
+
+      <details class="takeaway-box" id="takeawayBox" open>
+        <summary>📌 本話奪星口訣（自我檢測）</summary>
+        <ul id="takeawayList"></ul>
+      </details>
+
+      <div class="next-ep-wrap" id="nextEpWrap">
+        <button class="next-ep-btn" id="nextEpBtn" onclick="goNextEpisode()"></button>
+      </div>
     </div>
 
-    <div class="reader-stage" id="readerStage">
-      <div class="tap-zone tap-left" onclick="prevPage()" title="上一頁"></div>
-      <div class="tap-zone tap-right" onclick="nextPage()" title="下一頁"></div>
-      <div class="status-msg" id="statusMsg">正在載入漫畫資料...</div>
-      <img id="comicImg" src="" alt="物理漫畫" style="display:none;">
-    </div>
-
-    <div class="nav-bar">
-      <button class="nav-btn" id="prevBtn" onclick="prevPage()">‹ 上一頁</button>
-      <div class="dots" id="dotsWrap"></div>
-      <button class="nav-btn" id="nextBtn" onclick="nextPage()">下一頁 ›</button>
-    </div>
-    <div class="swipe-hint">💡 提示：可左右滑動漫畫、點擊畫面左右兩側，或按鍵盤 ← → 翻頁</div>
-
-    <details class="takeaway-box" id="takeawayBox" open>
-      <summary>📌 本話奪星口訣（自我檢測）</summary>
-      <ul id="takeawayList"></ul>
-    </details>
-
-    <div class="next-ep-wrap" id="nextEpWrap">
-      <button class="next-ep-btn" id="nextEpBtn" onclick="goNextEpisode()"></button>
+    <div class="empty-card" id="emptyCard" style="display:none;">
+      <h3>🚧 本單元漫畫製作中</h3>
+      <p>雪雪師姐與肥巴正為這個單元趕工中，請先切換到其他已有話數的單元溫習！</p>
     </div>
   </main>
 
   <script>
-    // ▼ 如使用 GitHub Pages，請將下方網址改為你的 GitHub Pages 網址（必須以 / 結尾）
     const BASE_URL = "./";
 
-    let EPISODES = [];
-    let curEp = 0;
+    let UNITS = [];
+    let ALL_EPISODES = [];
+    let curUnitId = "";
+    let curUnitEps = [];
+    let curEpIdx = 0;
     let curPage = 0;
     let touchStartX = 0;
 
@@ -224,29 +269,77 @@
       try {
         const res = await fetch(BASE_URL + "comics.json?v=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
-        EPISODES = await res.json();
-        buildTabs();
-        render();
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          UNITS = [{ id: "all", label: "全部漫畫" }];
+          ALL_EPISODES = data.map(e => ({ ...e, unit: "all" }));
+        } else {
+          UNITS = data.units || [];
+          ALL_EPISODES = data.episodes || [];
+        }
+        curUnitId = UNITS.length ? UNITS[0].id : "";
+        buildUnitTabs();
+        selectUnit(curUnitId);
       } catch (err) {
         document.getElementById("statusMsg").innerHTML =
-          "⚠️ 無法載入漫畫資料，請確認 <code>BASE_URL</code> 是否已設定為你的 GitHub Pages 網址。<br><small>(" + err.message + ")</small>";
+          "⚠️ 載入失敗，請確認 GitHub Pages 已更新 <code>comics.json</code>。<br><small>(" + err.message + ")</small>";
       }
     }
 
-    function buildTabs() {
-      const tabsBar = document.getElementById("tabsBar");
-      tabsBar.innerHTML = EPISODES.map((ep, idx) =>
-        `<button class="tab-btn ${idx === curEp ? 'active' : ''}" onclick="selectEpisode(${idx})">${ep.shortTitle}</button>`
+    function buildUnitTabs() {
+      const wrap = document.getElementById("unitTabs");
+      wrap.innerHTML = UNITS.map(u => {
+        const count = ALL_EPISODES.filter(e => e.unit === u.id).length;
+        return `<button class="unit-btn ${u.id === curUnitId ? 'active' : ''}" data-unit="${u.id}" onclick="selectUnit('${u.id}')">${u.label}<span class="cnt">(${count})</span></button>`;
+      }).join("");
+    }
+
+    function selectUnit(unitId) {
+      curUnitId = unitId;
+      curUnitEps = ALL_EPISODES.filter(e => e.unit === unitId);
+      curEpIdx = 0;
+      curPage = 0;
+
+      document.querySelectorAll(".unit-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-unit") === unitId);
+      });
+
+      const selRow = document.getElementById("epSelectorRow");
+      const sel = document.getElementById("epSelect");
+      const readerArea = document.getElementById("readerArea");
+      const emptyCard = document.getElementById("emptyCard");
+
+      if (!curUnitEps.length) {
+        selRow.style.display = "none";
+        readerArea.style.display = "none";
+        emptyCard.style.display = "block";
+        return;
+      }
+
+      selRow.style.display = "flex";
+      readerArea.style.display = "block";
+      emptyCard.style.display = "none";
+
+      sel.innerHTML = curUnitEps.map((ep, i) =>
+        `<option value="${i}">${ep.shortTitle}</option>`
       ).join("");
+      sel.value = "0";
+      render();
+    }
+
+    function onSelectEpisode(val) {
+      curEpIdx = parseInt(val, 10) || 0;
+      curPage = 0;
+      render();
     }
 
     function render() {
-      if (!EPISODES.length) return;
-      const ep = EPISODES[curEp];
+      if (!curUnitEps.length) return;
+      const ep = curUnitEps[curEpIdx];
       const total = ep.pages.length;
 
-      document.getElementById("epTag").textContent = ep.shortTitle;
-      document.getElementById("epSubtitle").textContent = ep.subtitle;
+      document.getElementById("epTitle").textContent = ep.shortTitle;
+      document.getElementById("epSubtitle").textContent = ep.subtitle || "";
       document.getElementById("pagePill").textContent = (curPage + 1) + " / " + total;
 
       const img = document.getElementById("comicImg");
@@ -255,7 +348,6 @@
       img.style.display = "block";
       img.src = BASE_URL + ep.pages[curPage];
 
-      // 預載下一頁提升翻頁流暢度
       if (curPage + 1 < total) {
         const preload = new Image();
         preload.src = BASE_URL + ep.pages[curPage + 1];
@@ -279,14 +371,14 @@
       const nextEpWrap = document.getElementById("nextEpWrap");
 
       if (isLast) {
-        document.getElementById("takeawayList").innerHTML = ep.takeaways.map(t => "<li>" + t + "</li>").join("");
+        document.getElementById("takeawayList").innerHTML = (ep.takeaways || []).map(t => "<li>" + t + "</li>").join("");
         takeawayBox.classList.add("visible");
         nextEpWrap.classList.add("visible");
         const nextBtn = document.getElementById("nextEpBtn");
-        if (curEp < EPISODES.length - 1) {
-          nextBtn.textContent = "繼續閱讀下一話：" + EPISODES[curEp + 1].shortTitle + " →";
+        if (curEpIdx < curUnitEps.length - 1) {
+          nextBtn.textContent = "繼續閱讀：" + curUnitEps[curEpIdx + 1].shortTitle + " →";
         } else {
-          nextBtn.textContent = "↺ 返回第 1 話";
+          nextBtn.textContent = "↺ 返回本單元第 1 話";
         }
       } else {
         takeawayBox.classList.remove("visible");
@@ -294,23 +386,18 @@
       }
     }
 
-    function selectEpisode(idx) {
-      curEp = idx;
-      curPage = 0;
-      document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
-      render();
-    }
-
     function prevPage() {
       if (curPage > 0) { curPage--; render(); }
     }
 
     function nextPage() {
-      if (EPISODES.length && curPage < EPISODES[curEp].pages.length - 1) { curPage++; render(); }
+      if (curUnitEps.length && curPage < curUnitEps[curEpIdx].pages.length - 1) { curPage++; render(); }
     }
 
     function goNextEpisode() {
-      selectEpisode((curEp + 1) % EPISODES.length);
+      const nextIdx = (curEpIdx + 1) % curUnitEps.length;
+      document.getElementById("epSelect").value = String(nextIdx);
+      onSelectEpisode(nextIdx);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 

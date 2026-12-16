@@ -1,71 +1,94 @@
-[
-  {
-    "id": "ep1",
-    "shortTitle": "第 1 話｜Ch.1 運動 I",
-    "subtitle": "負數居然在加速？看懂方向與正負號",
-    "pages": [
-      "ep1/01.webp",
-      "ep1/02.webp",
-      "ep1/03.webp",
-      "ep1/04.webp",
-      "ep1/05.webp",
-      "ep1/06.webp",
-      "ep1/07.webp",
-      "ep1/08.webp",
-      "ep1/09.webp",
-      "ep1/10.webp"
-    ],
-    "takeaways": [
-      "1. 單位先化 SI（km h⁻¹ ÷ 3.6 = m s⁻¹）",
-      "2. 距離計總路程（標量），位移睇頭尾直線（矢量）",
-      "3. 車速錶顯示「瞬時速率」，矢量計算必帶方向",
-      "4. v 與 a 同號＝加速；v 與 a 異號＝減速"
-    ]
-  },
-  {
-    "id": "ep2",
-    "shortTitle": "第 2 話｜Ch.2A 運動圖像",
-    "subtitle": "一招看穿運動圖像陷阱",
-    "pages": [
-      "ep2/01.webp",
-      "ep2/02.webp",
-      "ep2/03.webp",
-      "ep2/04.webp",
-      "ep2/05.webp",
-      "ep2/06.webp",
-      "ep2/07.webp",
-      "ep2/08.webp",
-      "ep2/09.webp",
-      "ep2/10.webp"
-    ],
-    "takeaways": [
-      "1. 看圖先看縱軸：分清 s、v、a",
-      "2. 斜率往下推：s-t 斜率 → v；v-t 斜率 → a",
-      "3. 面積往上推：a-t 面積 → Δv；v-t 面積 → 位移 s",
-      "4. 兩大防伏鐵則：v-t 穿軸（v = 0）先掉頭；兩線相交係最大間距"
-    ]
-  },
-  {
-    "id": "ep3",
-    "shortTitle": "第 3 話｜Ch.2B 自由落體",
-    "subtitle": "SUVAT 與自由落體陷阱大破解",
-    "pages": [
-      "ep3/01.webp",
-      "ep3/02.webp",
-      "ep3/03.webp",
-      "ep3/04.webp",
-      "ep3/05.webp",
-      "ep3/06.webp",
-      "ep3/07.webp",
-      "ep3/08.webp",
-      "ep3/09.webp",
-      "ep3/10.webp"
-    ],
-    "takeaways": [
-      "1. 欠邊個變量，揀邊條 SUVAT 公式",
-      "2. 只限同一段勻加速，變加速必分段或畫梯形",
-      "3. 靜止下墜等時距離比：1 : 3 : 5（總距離比 1 : 4 : 9）",
-      "4. 上拋最高點 v = 0，但 a 永遠 9.81 m s⁻² 向下"
-    ]
-  }
-]
+{
+  "units": [
+    {
+      "id": "f4_t2",
+      "label": "中四下｜力學"
+    },
+    {
+      "id": "f4_t1",
+      "label": "中四上｜熱與波"
+    },
+    {
+      "id": "f5_em",
+      "label": "中五｜電磁學"
+    },
+    {
+      "id": "f6_all",
+      "label": "中六｜核能與選修"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep1",
+      "unit": "f4_t2",
+      "shortTitle": "第 1 話｜Ch.1 運動 I：負數居然在加速？",
+      "subtitle": "SI 單位、距離與位移、瞬時速率、加速度正負號",
+      "pages": [
+        "ep1/01.webp",
+        "ep1/02.webp",
+        "ep1/03.webp",
+        "ep1/04.webp",
+        "ep1/05.webp",
+        "ep1/06.webp",
+        "ep1/07.webp",
+        "ep1/08.webp",
+        "ep1/09.webp",
+        "ep1/10.webp"
+      ],
+      "takeaways": [
+        "1. 單位先化 SI（km h⁻¹ ÷ 3.6 = m s⁻¹）",
+        "2. 距離計總路程（標量），位移睇頭尾直線（矢量）",
+        "3. 車速錶顯示「瞬時速率」，矢量計算必帶方向",
+        "4. v 與 a 同號＝加速；v 與 a 異號＝減速"
+      ]
+    },
+    {
+      "id": "ep2",
+      "unit": "f4_t2",
+      "shortTitle": "第 2 話｜Ch.2A 運動圖像：一眼看穿線圖陷阱",
+      "subtitle": "s-t / v-t / a-t 圖、穿軸轉向、相交最大間距、反彈球線圖",
+      "pages": [
+        "ep2/01.webp",
+        "ep2/02.webp",
+        "ep2/03.webp",
+        "ep2/04.webp",
+        "ep2/05.webp",
+        "ep2/06.webp",
+        "ep2/07.webp",
+        "ep2/08.webp",
+        "ep2/09.webp",
+        "ep2/10.webp"
+      ],
+      "takeaways": [
+        "1. 看圖先看縱軸：分清 s、v、a",
+        "2. 斜率往下推：s-t 斜率 → v；v-t 斜率 → a",
+        "3. 面積往上推：a-t 面積 → Δv；v-t 面積 → 位移 s",
+        "4. 兩大防伏鐵則：v-t 穿軸（v = 0）先掉頭；兩線相交係最大間距"
+      ]
+    },
+    {
+      "id": "ep3",
+      "unit": "f4_t2",
+      "shortTitle": "第 3 話｜Ch.2B 自由落體：SUVAT 與落體大破解",
+      "subtitle": "欠字選公式、變加速禁區、1:3:5 滴水題、最高點加速度",
+      "pages": [
+        "ep3/01.webp",
+        "ep3/02.webp",
+        "ep3/03.webp",
+        "ep3/04.webp",
+        "ep3/05.webp",
+        "ep3/06.webp",
+        "ep3/07.webp",
+        "ep3/08.webp",
+        "ep3/09.webp",
+        "ep3/10.webp"
+      ],
+      "takeaways": [
+        "1. 欠邊個變量，揀邊條 SUVAT 公式",
+        "2. 只限同一段勻加速，變加速必分段或畫梯形",
+        "3. 靜止下墜等時距離比：1 : 3 : 5（總距離比 1 : 4 : 9）",
+        "4. 上拋最高點 v = 0，但 a 永遠 9.81 m s⁻² 向下"
+      ]
+    }
+  ]
+}
