@@ -27,6 +27,126 @@
   ],
   "episodes": [
     {
+      "id": "heat_ep1",
+      "unit": "f4_t1",
+      "shortTitle": "熱學第 1 話｜Heat Ch 1 溫度與比熱容 (1)：熱唔係儲喺入面！",
+      "subtitle": "熱量與內能分辨、分子動能與勢能、溫度計線性校準、比熱容與 θ–t 斜率反比",
+      "pages": [
+        "heat_ep1/01.webp",
+        "heat_ep1/02.webp",
+        "heat_ep1/03.webp",
+        "heat_ep1/04.webp",
+        "heat_ep1/05.webp",
+        "heat_ep1/06.webp",
+        "heat_ep1/07.webp",
+        "heat_ep1/08.webp",
+        "heat_ep1/09.webp",
+        "heat_ep1/10.webp"
+      ],
+      "takeaways": [
+        "熱量是傳遞非儲存，流向只看高溫至低溫",
+        "內能拆開動勢看，降溫減動能、同態勢能穩",
+        "校準必須靠線性，冰點零度汽點百",
+        "溫時斜率反比 C，線陡容量細、升溫自然快"
+      ]
+    },
+    {
+      "id": "heat_ep2",
+      "unit": "f4_t1",
+      "shortTitle": "熱學第 2 話｜Heat Ch 1 溫度與比熱容 (2)：混合計算與實驗誤差全破",
+      "subtitle": "溫度拔河法則、220V→110V 時間四倍大伏、流動加熱器、直熱偏高 vs 混合偏低",
+      "pages": [
+        "heat_ep2/01.webp",
+        "heat_ep2/02.webp",
+        "heat_ep2/03.webp",
+        "heat_ep2/04.webp",
+        "heat_ep2/05.webp",
+        "heat_ep2/06.webp",
+        "heat_ep2/07.webp",
+        "heat_ep2/08.webp",
+        "heat_ep2/09.webp",
+        "heat_ep2/10.webp"
+      ],
+      "takeaways": [
+        "混合拔河看容量，溫差越細 C 越大",
+        "電壓減半功四一，煲水時間變四倍",
+        "流動加熱用速率，P 等 m 除 t 乘 c ΔT",
+        "實驗失熱莫死背，直熱偏高、混合偏低"
+      ]
+    },
+    {
+      "id": "heat_ep3",
+      "unit": "f4_t1",
+      "shortTitle": "熱學第 3 話｜Heat Ch 2 物態轉變與潛熱 (1)：熔解與沸騰的隱藏能量",
+      "subtitle": "物態轉變微觀勢能與冰熔縮距、蒸發 vs 沸騰、θ–t 消去 m/P 神技、冷卻曲線求潛熱",
+      "pages": [
+        "heat_ep3/01.webp",
+        "heat_ep3/02.webp",
+        "heat_ep3/03.webp",
+        "heat_ep3/04.webp",
+        "heat_ep3/05.webp",
+        "heat_ep3/06.webp",
+        "heat_ep3/07.webp",
+        "heat_ep3/08.webp",
+        "heat_ep3/09.webp",
+        "heat_ep3/10.webp"
+      ],
+      "takeaways": [
+        "物態轉變溫不變，動能穩定勢能升",
+        "冰熔成水反縮距，浮於水面記分明",
+        "蒸發表面任意溫，高能逃逸降體溫",
+        "溫時比值消 m P，冷卻斜率求放熱"
+      ]
+    },
+    {
+      "id": "heat_ep4",
+      "unit": "f4_t1",
+      "shortTitle": "熱學第 4 話｜Heat Ch 2 物態轉變與潛熱 (2)：冰水混合預算案與潛熱實驗",
+      "subtitle": "39% 冰水混合能量預算案、蒸汽兩段放熱與杯熱容量、雙漏斗測 l_f 與水壺測 l_v 誤差",
+      "pages": [
+        "heat_ep4/01.webp",
+        "heat_ep4/02.webp",
+        "heat_ep4/03.webp",
+        "heat_ep4/04.webp",
+        "heat_ep4/05.webp",
+        "heat_ep4/06.webp",
+        "heat_ep4/07.webp",
+        "heat_ep4/08.webp",
+        "heat_ep4/09.webp",
+        "heat_ep4/10.webp"
+      ],
+      "takeaways": [
+        "冰水混合先預算，唔夠找數停零度",
+        "蒸汽放熱分兩段，凝結再降莫漏數",
+        "雙漏測熔減對照，忘減偏低露空高",
+        "磅測汽化看分母，濺水偏低滴回高"
+      ]
+    },
+    {
+      "id": "heat_ep5",
+      "unit": "f4_t1",
+      "shortTitle": "熱學第 5 話｜Heat Ch 3 熱轉移過程：傳導、對流、輻射與保暖防伏",
+      "subtitle": "赤腳瓷磚傳導速率、對流滿分三部曲、黑色散熱與溫室效應、真空保溫瓶不防輻射",
+      "pages": [
+        "heat_ep5/01.webp",
+        "heat_ep5/02.webp",
+        "heat_ep5/03.webp",
+        "heat_ep5/04.webp",
+        "heat_ep5/05.webp",
+        "heat_ep5/06.webp",
+        "heat_ep5/07.webp",
+        "heat_ep5/08.webp",
+        "heat_ep5/09.webp",
+        "heat_ep5/10.webp"
+      ],
+      "takeaways": [
+        "瓷磚凍腳非低溫，導熱快抽失熱急",
+        "受熱膨脹密度降，上升補位成對流",
+        "暗黑最吸亦最放，熱體仍吸淨輻出",
+        "真空只擋傳與對，鍍銀方能減輻射"
+      ]
+    },
+    {
       "id": "ep1",
       "unit": "f4_t2",
       "shortTitle": "力學第 1 話｜Ch 1 位置與移動 (1)：負數居然在加速？",
