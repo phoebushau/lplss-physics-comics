@@ -363,6 +363,102 @@
       ]
     },
     {
+      "id": "heat_ep6",
+      "unit": "f5_t1",
+      "shortTitle": "熱學第 6 話｜Heat Ch 4 氣體定律 (1)：絕對零度與直線化陷阱",
+      "subtitle": "2016/2017 開氏溫標 K 必轉、2018 11% 反比直線化、2016 死空間截距 -V₀、2012/2013/2020/2023 圖像斜率全破",
+      "pages": [
+        "heat_ep6/01.webp",
+        "heat_ep6/02.webp",
+        "heat_ep6/03.webp",
+        "heat_ep6/04.webp",
+        "heat_ep6/05.webp",
+        "heat_ep6/06.webp",
+        "heat_ep6/07.webp",
+        "heat_ep6/08.webp",
+        "heat_ep6/09.webp",
+        "heat_ep6/10.webp"
+      ],
+      "takeaways": [
+        "DSE 2016/2017：氣體公式必須轉開氏溫標 T(K) = θ(°C) + 273",
+        "DSE 2018 (11%)：證明 p ∝ 1/V 必畫 p 對 1/V 過原點直線；接駁管死空間令 V 對 1/p 縱軸截距為 −V₀",
+        "DSE 2012 (38%) / 2013：抽走一半分子令 p–θ 斜率減半，但橫軸截距鎖死 −273°C",
+        "DSE 2023 / 2020：p–T 圖斜率 = nR/V（愈陡體積愈細）；p–V 圖愈靠右上角溫度愈高"
+      ]
+    },
+    {
+      "id": "heat_ep7",
+      "unit": "f5_t1",
+      "shortTitle": "熱學第 7 話｜Heat Ch 4 氣體定律 (2)：追蹤摩爾數 n 橫掃連通漏氣打氣",
+      "subtitle": "2022/2024 SI 單位與 1 cm³ = 10⁻⁶ m³、2013 連通器守恆、SP 定容漏氣斜率、2019 開口加熱、2014 籃球打氣、2012 氣泡上升",
+      "pages": [
+        "heat_ep7/01.webp",
+        "heat_ep7/02.webp",
+        "heat_ep7/03.webp",
+        "heat_ep7/04.webp",
+        "heat_ep7/05.webp",
+        "heat_ep7/06.webp",
+        "heat_ep7/07.webp",
+        "heat_ep7/08.webp",
+        "heat_ep7/09.webp",
+        "heat_ep7/10.webp"
+      ],
+      "takeaways": [
+        "DSE 2022 / 2024 (49%)：pV = nRT 四量全轉 SI 單位，1 cm³ = 10⁻⁶ m³，N = n N_A",
+        "DSE 2013 (45%)：連通器定溫用總摩爾數守恆 p_終(V₁ + V₂) = p₁V₁ + p₂V₂，切忌盲除二",
+        "DSE SP / 2019：定容漏氣看 n ∝ p/T 斜率比；開口容器加熱 p、V 不變而 T↑ 令 n↓、分子間距↑",
+        "DSE 2014 / 2012：籃球打氣用 p_終V_球 = p_初V_球 + p_大氣V_額；湖底氣泡上升用 p₁r₁³ = p₂r₂³"
+      ]
+    },
+    {
+      "id": "heat_ep8",
+      "unit": "f5_t1",
+      "shortTitle": "熱學第 8 話｜Heat Ch 5 分子運動論 (1)：氣體密度、平均動能與方均根速率",
+      "subtitle": "2021 ρ = Nm/V 與 c_rms 開方防伏、2024 氬氣平均動能與定溫漏氣、2013 過程判斷、2017/2022 √T 與質量反比計算",
+      "pages": [
+        "heat_ep8/01.webp",
+        "heat_ep8/02.webp",
+        "heat_ep8/03.webp",
+        "heat_ep8/04.webp",
+        "heat_ep8/05.webp",
+        "heat_ep8/06.webp",
+        "heat_ep8/07.webp",
+        "heat_ep8/08.webp",
+        "heat_ep8/09.webp",
+        "heat_ep8/10.webp"
+      ],
+      "takeaways": [
+        "DSE 2021 (53%)：p = (1/3)(Nm/V)c̄² = (1/3)ρc̄²，求 c_rms 必開方得 √(3p/ρ)",
+        "DSE 2024 / 2013 (53%)：平均動能 E_k = 3RT/(2N_A) 只看開氏溫度 T，同種氣體定溫漏氣或壓縮 c_rms 不變",
+        "DSE 2017：由 (1/2)mc̄² = 3RT/(2N_A) 得 c_rms ∝ √T，300 K 升至 350 K 速率比為 √(350/300) = 1.08",
+        "DSE 2022：同溫下 E_k,A = E_k,B，分子質量輕四倍即速率快兩倍（c_B = c_A √(m_A/m_B)）"
+      ]
+    },
+    {
+      "id": "heat_ep9",
+      "unit": "f5_t1",
+      "shortTitle": "熱學第 9 話｜Heat Ch 5 分子運動論 (2)：壓強雙引擎破解 DSE 殺手題",
+      "subtitle": "PP 29% 定壓冷卻碰撞頻率反升、2025 33% CO₂ vs O₂ 雙氣體對決、2017 1B 滿分三部曲、2025 1B Q9 壓軸題",
+      "pages": [
+        "heat_ep9/01.webp",
+        "heat_ep9/02.webp",
+        "heat_ep9/03.webp",
+        "heat_ep9/04.webp",
+        "heat_ep9/05.webp",
+        "heat_ep9/06.webp",
+        "heat_ep9/07.webp",
+        "heat_ep9/08.webp",
+        "heat_ep9/09.webp",
+        "heat_ep9/10.webp"
+      ],
+      "takeaways": [
+        "DSE PP (29%)：定壓冷卻令 c_rms 與每次撞擊 Δp 均減，但體積收縮令每秒碰撞頻率反升以維持定壓",
+        "DSE 2025 (33%)：同溫同壓同體積下 CO₂ 與 O₂ 平均動能相同，但 CO₂ 較重慢撞、單位面積碰撞頻率較低",
+        "DSE 1B 滿分結構：寫齊『恆定條件 + 每次撞擊動量變化 Δp + 每秒單位面積碰撞頻率 f』三步即穩奪滿分",
+        "DSE 2025 1B Q9 (6分)：聯立 pV = nRT 與 N = n N_A，由 1 mol 體積 0.0225 m³ 算得每 m³ 2.68×10²⁵ 粒及高空 T = 199 K"
+      ]
+    },
+    {
       "id": "ep10",
       "unit": "f5_t1",
       "shortTitle": "力學第 10 話｜Ch 6 拋體運動 (1)：時間只看高度！",
